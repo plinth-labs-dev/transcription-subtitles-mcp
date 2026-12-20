@@ -1,5 +1,7 @@
 # Transcription & Subtitles MCP: audio/video links → text, SRT and VTT
 
+<img src="https://raw.githubusercontent.com/plinth-labs-dev/transcription-subtitles-mcp/main/assets/icon.png" alt="" width="96" height="96" align="right">
+
 **Give your AI agent a link to an MP3, MP4, podcast feed or Google Drive file and get back a transcript with timestamps plus ready-to-use SRT/VTT subtitles.** Whisper large-v3-turbo, 99 languages, language auto-detected, long recordings (up to 10 hours) chunked and stitched for you. No GPU, no local model, no ffmpeg to install.
 
 Works with **Claude Code, Claude Desktop, Cursor, VS Code, Codex** and any MCP client. Ships as an **MCP server** and an **Agent Skill** (`SKILL.md`).
