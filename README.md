@@ -4,6 +4,7 @@
 
 Works with **Claude Code, Claude Desktop, Cursor, VS Code, Codex** and any MCP client. Ships as an **MCP server** and an **Agent Skill** (`SKILL.md`).
 
+[![npm](https://img.shields.io/npm/v/transcription-subtitles-mcp)](https://www.npmjs.com/package/transcription-subtitles-mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Runs on Apify](https://img.shields.io/badge/runs%20on-Apify-97d700)](https://apify.com/plinth-labs/audio-transcription-subtitle-generator)
 
@@ -16,7 +17,7 @@ Works with **Claude Code, Claude Desktop, Cursor, VS Code, Codex** and any MCP c
 
 **Claude Code**
 ```bash
-claude mcp add transcription -e APIFY_TOKEN=your-token -- npx -y github:plinth-labs-dev/transcription-subtitles-mcp
+claude mcp add transcription -e APIFY_TOKEN=your-token -- npx -y transcription-subtitles-mcp
 ```
 
 **Claude Desktop, Cursor, VS Code, Windsurf** (`mcpServers` config)
@@ -25,7 +26,7 @@ claude mcp add transcription -e APIFY_TOKEN=your-token -- npx -y github:plinth-l
   "mcpServers": {
     "transcription": {
       "command": "npx",
-      "args": ["-y", "github:plinth-labs-dev/transcription-subtitles-mcp"],
+      "args": ["-y", "transcription-subtitles-mcp"],
       "env": { "APIFY_TOKEN": "your-token" }
     }
   }
@@ -36,7 +37,7 @@ claude mcp add transcription -e APIFY_TOKEN=your-token -- npx -y github:plinth-l
 ```toml
 [mcp_servers.transcription]
 command = "npx"
-args = ["-y", "github:plinth-labs-dev/transcription-subtitles-mcp"]
+args = ["-y", "transcription-subtitles-mcp"]
 env = { APIFY_TOKEN = "your-token" }
 ```
 
