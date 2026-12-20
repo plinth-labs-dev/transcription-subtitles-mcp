@@ -5,6 +5,7 @@
 Works with **Claude Code, Claude Desktop, Cursor, VS Code, Codex** and any MCP client. Ships as an **MCP server** and an **Agent Skill** (`SKILL.md`).
 
 [![npm](https://img.shields.io/npm/v/transcription-subtitles-mcp)](https://www.npmjs.com/package/transcription-subtitles-mcp)
+[![Glama MCP server](https://img.shields.io/badge/Glama-MCP%20server-6D5DFC)](https://glama.ai/mcp/servers/plinth-labs-dev/transcription-subtitles-mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Runs on Apify](https://img.shields.io/badge/runs%20on-Apify-97d700)](https://apify.com/plinth-labs/audio-transcription-subtitle-generator)
 
