@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.plinth-labs-dev/transcription-subtitles-mcp",
+  "title": "Transcription & Subtitles",
+  "description": "Transcribe audio/video links and podcast feeds to text and SRT/VTT subtitles (Whisper).",
+  "repository": { "url": "https://github.com/plinth-labs-dev/transcription-subtitles-mcp", "source": "github" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "transcription-subtitles-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "APIFY_TOKEN", "description": "Apify API token; runs are billed per audio minute to this account", "isRequired": true, "isSecret": true },
+        { "name": "GROQ_API_KEY", "description": "Optional own Groq key for the lower per-minute price", "isRequired": false, "isSecret": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "transcription-subtitles-mcp",
+  "version": "0.1.0",
+  "description": "MCP server and agent skill: transcribe audio/video links and podcast feeds to text and SRT/VTT subtitles (Whisper large-v3-turbo, 99 languages) via Apify.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "transcription",
+    "speech-to-text",
+    "whisper",
+    "subtitles",
+    "srt",
+    "vtt",
+    "captions",
+    "podcast",
+    "agent-skill",
+    "apify"
+  ],
+  "author": "Plinth Labs",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "bin": {
+    "transcription-subtitles-mcp": "src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "mcpName": "io.github.plinth-labs-dev/transcription-subtitles-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plinth-labs-dev/transcription-subtitles-mcp.git"
+  },
+  "homepage": "https://github.com/plinth-labs-dev/transcription-subtitles-mcp#readme"
+}
