@@ -24,7 +24,7 @@ async function call(path, { token, method = 'GET', body, fetchImpl = fetch } = {
 /** Map tool arguments to the Actor input. Only fields the caller set are sent. */
 export function buildInput(args, { groqApiKey } = {}) {
     const input = { urls: args.urls };
-    const copy = ['language', 'vocabulary', 'wordTimestamps', 'maxEpisodesPerFeed', 'episodesSince', 'maxMinutesPerFile', 'maxTotalMinutes'];
+    const copy = ['language', 'vocabulary', 'translateSpeechToEnglish', 'wordTimestamps', 'maxEpisodesPerFeed', 'episodesSince', 'maxMinutesPerFile', 'maxTotalMinutes'];
     for (const k of copy) if (args[k] !== undefined && args[k] !== '') input[k] = args[k];
     if ((args.format ?? 'text') !== 'json') input.includeSegments = false;
     if (groqApiKey) input.groqApiKey = groqApiKey;
@@ -83,7 +83,8 @@ export function shapeItems(items, format = 'text') {
         if (r.status !== 'OK') return drop({ sourceUrl: r.sourceUrl, title: r.title, status: r.status, error: r.error ?? r.note });
         const out = {
             sourceUrl: r.sourceUrl, title: r.title, podcastTitle: r.podcastTitle, publishedAt: r.publishedAt,
-            status: r.status, language: r.language, durationSeconds: r.durationSeconds, chargedMinutes: r.chargedMinutes,
+            status: r.status, language: r.language, textLanguage: r.task === 'translate' ? r.textLanguage : undefined,
+            durationSeconds: r.durationSeconds, chargedMinutes: r.chargedMinutes,
             truncated: r.truncated || undefined, txtUrl: r.txtUrl, srtUrl: r.srtUrl, vttUrl: r.vttUrl,
         };
         if (format === 'srt') take(out, 'srt', r.srt, 'srtUrl');

@@ -7,27 +7,30 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { runTranscription, summarize, shapeItems } from './apify.js';
 
-const server = new McpServer({ name: 'transcription-subtitles', version: '0.1.0' });
+const server = new McpServer({ name: 'transcription-subtitles', version: '0.2.0' });
 
 server.registerTool(
     'transcribe_media',
     {
         title: 'Transcribe audio/video to text and SRT/VTT subtitles',
         description:
-            'Transcribe audio or video files from links (mp3, m4a, wav, flac, mp4, mov, webm…), Google Drive or Dropbox share links, '
+            'Transcribe audio or video files from links (mp3, m4a, wav, flac, mp4, mov, webm…), Dropbox or cloud-drive share links, '
             + 'podcast RSS feeds and Apple Podcasts links into text with timestamps and SRT/VTT subtitles. Whisper large-v3-turbo, '
             + '99 languages, language auto-detected. Returns one row per file with the transcript (or subtitles) and download links '
-            + 'for .txt, .srt and .vtt. Paid per audio minute on Apify (about $0.004/min; failed or silent files are free). '
-            + 'Does not support YouTube, TikTok, Instagram, Spotify or other platforms that forbid downloading.',
+            + 'for .txt, .srt and .vtt. Set translateSpeechToEnglish to get speech in any language as English text and subtitles. '
+            + 'Paid per audio minute on Apify (about $0.004/min, $0.006/min translated to English; failed or silent files are free). '
+            + 'Links to streaming or social-media platforms are not supported (their terms forbid downloading).',
         inputSchema: {
             urls: z.array(z.string().min(1)).min(1)
-                .describe('Required. Media file links, Drive/Dropbox share links ("anyone with the link"), podcast RSS feeds or Apple Podcasts links.'),
+                .describe('Required. Media file links, Dropbox or cloud-drive share links ("anyone with the link"), podcast RSS feeds or Apple Podcasts links.'),
             format: z.enum(['text', 'srt', 'vtt', 'json']).optional()
                 .describe('What to return inline: plain text (default), srt or vtt subtitles, or json = text plus timestamped segments. Download links for all formats are always included.'),
             language: z.string().regex(/^[a-z]{2}$/).optional()
                 .describe('2-letter ISO code of the spoken language (en, de, es…). Leave out to auto-detect; set it for short or noisy clips.'),
             vocabulary: z.string().max(800).optional()
                 .describe('Names and terms to spell right, comma separated, e.g. "Kubernetes, Dr. Okafor".'),
+            translateSpeechToEnglish: z.boolean().optional()
+                .describe('Translate speech in any language to English text and English SRT/VTT (Whisper large-v3). Costs about $0.006/min instead of $0.004; leave off for English audio. The row keeps the spoken language in "language"; no word timestamps.'),
             wordTimestamps: z.boolean().optional()
                 .describe('Add per-word timestamps to the dataset rows (larger output).'),
             maxEpisodesPerFeed: z.number().int().min(1).max(500).optional()

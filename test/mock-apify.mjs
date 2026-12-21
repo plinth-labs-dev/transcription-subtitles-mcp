@@ -9,7 +9,9 @@ export const ROWS = [
         txtUrl: 'https://kv/a.txt', srtUrl: 'https://kv/a.srt', vttUrl: 'https://kv/a.vtt', words: [{ w: 'Ask' }] },
     { sourceUrl: 'https://x.com/long.mp3', status: 'OK', title: 'long.mp3', language: 'en', durationSeconds: 3600, chargedMinutes: 60,
         text: LONG, srt: LONG, segments: [{ start: 0, end: 3600, text: LONG }], txtUrl: 'https://kv/l.txt', srtUrl: 'https://kv/l.srt', vttUrl: 'https://kv/l.vtt' },
-    { sourceUrl: 'https://youtube.com/watch?v=1', status: 'UNSUPPORTED_SOURCE', error: 'YouTube links are not supported.' },
+    { sourceUrl: 'https://video.example.com/watch?v=1', status: 'UNSUPPORTED_SOURCE', error: 'Links to streaming or social-media platforms aren\'t supported.' },
+    { sourceUrl: 'https://x.com/es.mp3', status: 'OK', task: 'translate', title: 'es.mp3', language: 'es', textLanguage: 'en', durationSeconds: 23, chargedMinutes: 1,
+        text: 'Hello everyone and welcome to today\'s program.', txtUrl: 'https://kv/e.txt', srtUrl: 'https://kv/e.srt', vttUrl: 'https://kv/e.vtt' },
     { sourceUrl: 'https://x.com/silent.mp3', status: 'NO_SPEECH', error: 'No speech found.' },
 ];
 

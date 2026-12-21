@@ -30,13 +30,13 @@ test('runs the Actor, polls, returns summary and shaped rows; token only in head
     const client = await connect({ APIFY_TOKEN: 'good', GROQ_API_KEY: 'gsk', APIFY_API_BASE_URL: base });
     const r = await client.callTool({ name: 'transcribe_media', arguments: { urls: ['https://x.com/a.mp3'], language: 'en', maxTotalChargeUsd: 0.5 } });
     assert.equal(r.isError, false);
-    assert.match(r.content[0].text, /2 of 4 files transcribed, 61 audio minutes charged; not transcribed \(free\): 1 UNSUPPORTED_SOURCE, 1 NO_SPEECH/);
+    assert.match(r.content[0].text, /3 of 5 files transcribed, 62 audio minutes charged; not transcribed \(free\): 1 UNSUPPORTED_SOURCE, 1 NO_SPEECH/);
     const rows = JSON.parse(r.content[1].text);
-    assert.equal(rows.length, 4);
+    assert.equal(rows.length, 5);
     assert.equal(rows[0].text, ROWS[0].text);
     assert.equal(rows[0].srtUrl, 'https://kv/a.srt');
     assert.equal(rows[0].words, undefined);
-    assert.equal(rows[2].error, 'YouTube links are not supported.');
+    assert.equal(rows[2].error, ROWS[2].error);
     const start = calls.find((c) => c.method === 'POST');
     assert.match(start.url, /maxTotalChargeUsd=0.5/);
     assert.deepEqual(start.body, { urls: ['https://x.com/a.mp3'], language: 'en', includeSegments: false, groqApiKey: 'gsk' });
@@ -77,4 +77,27 @@ test('buildInput keeps only set fields and asks for segments only in json mode',
     assert.deepEqual(buildInput({ urls: ['u'] }), { urls: ['u'], includeSegments: false });
     assert.deepEqual(buildInput({ urls: ['u'], maxEpisodesPerFeed: 5, format: 'srt' }), { urls: ['u'], maxEpisodesPerFeed: 5, includeSegments: false });
     assert.equal(summarize([]), '0 of 0 files transcribed, 0 audio minutes charged.');
+});
+
+test('speech to English: the tool exposes translateSpeechToEnglish, passes it to the Actor, rows keep spoken and text language', async () => {
+    const client = await connect({});
+    const { tools } = await client.listTools();
+    const prop = tools[0].inputSchema.properties.translateSpeechToEnglish;
+    assert.equal(prop.type, 'boolean');
+    assert.match(prop.description, /English/);
+    await client.close();
+    assert.deepEqual(buildInput({ urls: ['u'], translateSpeechToEnglish: true }), { urls: ['u'], translateSpeechToEnglish: true, includeSegments: false });
+    assert.deepEqual(buildInput({ urls: ['u'] }), { urls: ['u'], includeSegments: false }, 'not sent unless set');
+    const [row] = shapeItems([ROWS[3]], 'text');
+    assert.equal(row.language, 'es');
+    assert.equal(row.textLanguage, 'en');
+    assert.equal(shapeItems([ROWS[0]], 'text')[0].textLanguage, undefined, 'plain transcripts carry no textLanguage');
+});
+
+test('docs and tool text name no unsupported platforms and no Google Drive', async () => {
+    const { readFileSync } = await import('node:fs');
+    const BRANDS = /youtube|tiktok|instagram|facebook|twitter|\bX\b,|vimeo|spotify|soundcloud|twitch|google|\bdrive\.|zoom|teams|\bmeet\b/i;
+    for (const f of ['README.md', 'skills/transcribe-audio-video/SKILL.md', 'src/index.js', 'server.json', 'package.json']) {
+        assert.doesNotMatch(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), BRANDS, f);
+    }
 });

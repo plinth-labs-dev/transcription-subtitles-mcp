@@ -1,7 +1,7 @@
 {
   "name": "transcription-subtitles-mcp",
-  "version": "0.1.1",
-  "description": "MCP server and agent skill: transcribe audio/video links and podcast feeds to text and SRT/VTT subtitles (Whisper large-v3-turbo, 99 languages) via Apify.",
+  "version": "0.2.0",
+  "description": "MCP server and agent skill: transcribe audio/video links and podcast feeds to text and SRT/VTT subtitles (Whisper large-v3-turbo, 99 languages), or translate speech to English, via Apify.",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
